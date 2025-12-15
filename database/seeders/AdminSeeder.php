@@ -12,10 +12,10 @@ class AdminSeeder extends Seeder
     {
         // Create (or update) the Admin Account
         User::updateOrCreate(
-            ['email' => 'admin@beehive.com'], // <-- 1. YOUR ADMIN EMAIL
+            ['email' => 'admin@eduaksyon.com'], // <-- 1. YOUR ADMIN EMAIL
             [
-                'name' => 'Beehive Admin',
-                'password' => Hash::make('adminbhive'), // <-- 2. YOUR ADMIN PASSWORD
+                'name' => 'EDU-AKSYON Admin',
+                'password' => Hash::make('admineduaksyon'), // <-- 2. YOUR ADMIN PASSWORD
                 'is_admin' => true,
                 'email_verified_at' => now(), // Auto-verify the admin
                 'is_student_verified' => true, // Admins are always verified

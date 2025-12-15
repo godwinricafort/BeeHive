@@ -1,4 +1,4 @@
-@extends('layouts.app') 
+@extends('layouts.app')
 
 @section('content')
 
@@ -22,8 +22,9 @@
             <h2 class="text-2xl font-bold">Welcome, {{ Auth::user()->name }}!</h2>
             <p class="opacity-90 mt-1">Here are the latest scholarship opportunities available for you.</p>
         </div>
+        {{-- CHANGED: Replaced SVG Icon with your Logo Image --}}
         <div class="hidden md:block">
-            <svg class="w-16 h-16 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <img src="{{ asset('images/eduaksyon_logo.png') }}" alt="EDU-AKSYON Logo" class="w-28 h-auto object-contain opacity-90">
         </div>
     </div>
 
@@ -58,7 +59,7 @@
             @endif
         </div>
     @else
-        
+
         <div id="gridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($scholarships as $scholarship)
             @php
@@ -69,7 +70,7 @@
             @endphp
 
             <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-[#00A7E1] border-opacity-50 hover:border-[#007EA7] hover:border-opacity-100 overflow-hidden flex flex-col h-full">
-                
+
                 <div class="p-5 border-b border-gray-100 bg-gray-50 relative">
                     <div class="flex justify-between items-start">
                         <div>
@@ -80,7 +81,7 @@
                                 {{ $scholarship->title }}
                             </h3>
                         </div>
-                        
+
                         <div class="flex flex-col items-end gap-2">
                             <div class="bg-[#00A7E1] text-white font-bold px-3 py-1 rounded-lg text-sm whitespace-nowrap">
                                 {{ $scholarship->amount }}
@@ -109,14 +110,14 @@
                             <span class="font-semibold w-24 text-[#007EA7]">Min. GWA:</span> {{ $scholarship->gwa }}
                         </div>
                         <div class="flex items-center text-sm text-gray-600">
-                            <span class="font-semibold w-24 text-red-500">Deadline:</span> 
+                            <span class="font-semibold w-24 text-red-500">Deadline:</span>
                             <span class="text-red-600 font-medium">{{ \Carbon\Carbon::parse($scholarship->deadline)->format('M d, Y') }}</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="p-5 border-t border-gray-100 bg-gray-50 flex gap-3">
-                    <a href="{{ route('scholarship.show', $scholarship->id) }}" 
+                    <a href="{{ route('scholarship.show', $scholarship->id) }}"
                        class="flex-1 block text-center bg-white border border-gray-300 text-[#00171F] font-bold py-2 px-4 rounded-lg hover:bg-gray-50 transition text-sm">
                         Details
                     </a>
@@ -127,7 +128,7 @@
                     @else
                         <form action="{{ route('student.apply', $scholarship->id) }}" method="POST" class="flex-1">
                             @csrf
-                            <button type="submit" onclick="return confirm('Apply for {{ $scholarship->title }}?')" 
+                            <button type="submit" onclick="return confirm('Apply for {{ $scholarship->title }}?')"
                                 class="w-full bg-[#007EA7] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#003459] transition shadow-md text-sm">
                                 Apply Now
                             </button>
@@ -148,7 +149,7 @@
 
             <div class="block bg-white rounded-lg shadow-sm border border-[#00A7E1] border-opacity-50 hover:shadow-md hover:border-[#007EA7] hover:border-opacity-100 transition duration-200 p-4 group relative">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    
+
                     <div class="flex-grow">
                         <div class="flex items-center gap-2 mb-1">
                             <span class="text-[10px] font-bold text-[#007EA7] uppercase tracking-wide bg-[#00A7E1] bg-opacity-10 px-2 py-0.5 rounded-full">
@@ -168,7 +169,7 @@
                             <span class="block font-bold text-[#00171F] text-lg">{{ $scholarship->amount }}</span>
                             <span class="text-xs text-red-500 font-medium">Due {{ \Carbon\Carbon::parse($scholarship->deadline)->format('M d') }}</span>
                         </div>
-                        
+
                         <form action="{{ route('student.bookmark', $scholarship->id) }}" method="POST">
                             @csrf
                             <button type="submit" class="focus:outline-none p-2 rounded-full hover:bg-gray-100 transition" title="Bookmark">

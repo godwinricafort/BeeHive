@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Beehive</title>
+    <title>Admin Dashboard - EDU-AKSYON</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -13,18 +13,18 @@
 <body class="bg-gray-100 font-sans antialiased text-[#00171F]">
 
     <div class="flex h-screen overflow-hidden">
-        
+
         <aside class="w-64 bg-[#00171F] text-white flex flex-col flex-shrink-0 transition-all duration-300">
-            
+
             <div class="h-16 flex items-center justify-center bg-[#003459] shadow-md border-b border-[#00171F]">
-                <span class="text-xl font-bold text-[#00A7E1] tracking-wider">BEEHIVE ADMIN</span>
+                <span class="text-xl font-bold text-[#00A7E1] tracking-wider">EDU-AKSYON ADMIN</span>
             </div>
 
             <nav class="flex-1 px-2 py-4 space-y-2 overflow-y-auto">
 
-                <a href="{{ route('admin.scholarships') }}" 
-                   class="flex items-center px-4 py-3 rounded-lg transition-colors 
-                   {{ request()->routeIs('admin.scholarships*') 
+                <a href="{{ route('admin.scholarships') }}"
+                   class="flex items-center px-4 py-3 rounded-lg transition-colors
+                   {{ request()->routeIs('admin.scholarships*')
                       ? 'bg-[#007EA7] text-white shadow-lg'  /* Active: Cerulean */
                       : 'text-gray-400 hover:bg-[#003459] hover:text-white' /* Inactive Hover: Deep Space Blue */
                    }}">
@@ -32,11 +32,11 @@
                     Scholarships
                 </a>
 
-                <a href="{{ route('admin.registrations') }}" 
-                   class="flex items-center px-4 py-3 rounded-lg transition-colors 
-                   {{ request()->routeIs('admin.registrations') 
-                      ? 'bg-[#007EA7] text-white shadow-lg' 
-                      : 'text-gray-400 hover:bg-[#003459] hover:text-white' 
+                <a href="{{ route('admin.registrations') }}"
+                   class="flex items-center px-4 py-3 rounded-lg transition-colors
+                   {{ request()->routeIs('admin.registrations')
+                      ? 'bg-[#007EA7] text-white shadow-lg'
+                      : 'text-gray-400 hover:bg-[#003459] hover:text-white'
                    }}">
                     <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     Student Registrations
@@ -58,7 +58,7 @@
         <div class="flex-1 flex flex-col overflow-hidden">
             <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 border-b border-gray-200">
                 <h2 class="text-xl font-bold text-[#00171F]">
-                    @yield('header') 
+                    @yield('header')
                 </h2>
                 <div class="flex items-center gap-2">
                     <span class="text-sm text-gray-600">Admin Mode</span>

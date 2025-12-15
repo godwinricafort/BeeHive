@@ -4,11 +4,11 @@
     Manage Scholarships
 @endsection
 
-@section('content')         
+@section('content')
 
     <div class="mb-6 flex justify-between items-center">
         <p class="text-gray-600">Here are the scholarships currently listed on the platform.</p>
-        
+
         <a href="{{ route('admin.scholarships.create') }}" class="bg-[#007EA7] hover:bg-[#003459] text-white font-bold py-2 px-4 rounded shadow-lg transition flex items-center">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Add New Scholarship
@@ -140,13 +140,13 @@
                                 <span aria-hidden="true" class="absolute inset-0 bg-red-200 opacity-50 rounded-full"></span>
                                 <span class="relative">Closed</span>
                             </span>
-                        
+
                         @elseif($isExpired)
                             <span class="relative inline-block px-3 py-1 font-semibold text-orange-900 leading-tight">
                                 <span aria-hidden="true" class="absolute inset-0 bg-orange-200 opacity-50 rounded-full"></span>
                                 <span class="relative">Expired</span>
                             </span>
-                        
+
                         @else
                             <span class="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
                                 <span aria-hidden="true" class="absolute inset-0 bg-green-200 opacity-50 rounded-full"></span>
@@ -157,7 +157,13 @@
 
                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-center">
                         <div class="flex items-center justify-center gap-2">
-                            
+
+                            {{-- ADDED: Applicants Button --}}
+                            <a href="{{ route('admin.scholarships.applicants', $scholarship->id) }}" class="bg-[#007EA7] text-white hover:bg-[#003459] px-3 py-1 rounded-md text-xs font-bold transition flex items-center shadow-sm">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                Applicants ({{ $scholarship->users->count() }})
+                            </a>
+
                             <a href="{{ route('admin.scholarships.edit', $scholarship->id) }}" class="bg-[#00A7E1] bg-opacity-20 text-[#007EA7] hover:bg-opacity-30 px-3 py-1 rounded-md text-xs font-bold transition">
                                 Edit
                             </a>

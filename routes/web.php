@@ -4,9 +4,11 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AdminController; 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StudentController;
-use App\Http\Middleware\IsAdmin;          
+// Import the new controller you just created
+use App\Http\Controllers\ScholarshipController;
+use App\Http\Middleware\IsAdmin;
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
 use App\Models\Scholarship;
@@ -15,7 +17,13 @@ use App\Models\Scholarship;
 // PUBLIC ROUTES
 // ------------------------------------------
 
+// 1. The New Landing Page (Root URL)
 Route::get('/', function () {
+    return view('landing');
+})->name('landing');
+
+// 2. The Original Login Page (Old Welcome File)
+Route::get('/login', function () {
     return view('welcome');
 })->name('login');
 
@@ -54,7 +62,7 @@ Route::get('/email/verify/{id}/{hash}', function (Request $request, $id, $hash) 
     if (!$user) return redirect()->route('login')->with('error', 'User not found.');
     if (! $request->hasValidSignature()) return redirect()->route('login')->with('error', 'Link expired or invalid.');
     if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) return redirect()->route('login')->with('error', 'Invalid link.');
-    
+
     if ($user->hasVerifiedEmail()) {
         return redirect()->route('login')->with('success', 'Email already verified. Please login.');
     }
@@ -72,9 +80,8 @@ Route::get('/email/verify/{id}/{hash}', function (Request $request, $id, $hash) 
 // STUDENT ROUTES (Protected)
 // ------------------------------------------
 Route::middleware(['auth', 'verified'])->group(function () {
-    
-    // UPDATED: Points to StudentController but keeps the name 'home'
-    Route::get('student/home', [StudentController::class, 'index'])->name('home'); 
+
+    Route::get('student/home', [StudentController::class, 'index'])->name('home');
     Route::post('/student/apply/{id}', [StudentController::class, 'apply'])->name('student.apply');
     Route::get('/scholarship/{id}', [StudentController::class, 'show'])->name('scholarship.show');
     Route::get('/my-applications', [StudentController::class, 'myApplications'])->name('student.applications');
@@ -88,28 +95,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // ADMIN ROUTES (Protected)
 // ------------------------------------------
 Route::middleware(['auth', 'verified', IsAdmin::class])->prefix('admin')->group(function () {
-    
-    // 1. Dashboard / Registrations
+
+    // 1. Dashboard / Registrations (Kept in AdminController)
     Route::get('/registrations', [AdminController::class, 'registrations'])->name('admin.registrations');
     Route::post('/registrations/{id}/approve', [AdminController::class, 'approveStudent'])->name('admin.registrations.approve');
-    Route::delete('/registrations/{id}/reject', [AdminController::class, 'rejectStudent'])->name('admin.registrations.reject');    
-    
-    // 2. Scholarship Management (List)
-    Route::get('/scholarships', [AdminController::class, 'scholarships'])->name('admin.scholarships');
+    Route::delete('/registrations/{id}/reject', [AdminController::class, 'rejectStudent'])->name('admin.registrations.reject');
 
-    // 3. Create New Scholarship (Form)
-    Route::get('/scholarships/create', [AdminController::class, 'create'])->name('admin.scholarships.create');
+    // 2. Scholarship Management (MOVED TO NEW ScholarshipController)
+    // Note: I changed method names to 'index', 'create', 'store' etc. to match the standard controller I gave you.
 
-    // 4. Store New Scholarship (Save to DB)
-    Route::post('/scholarships', [AdminController::class, 'store'])->name('admin.scholarships.store');
+    Route::get('/scholarships', [ScholarshipController::class, 'index'])->name('admin.scholarships');
 
-    // 5. Edit Scholarship (Show the Form pre-filled)
-    Route::get('/scholarships/{id}/edit', [AdminController::class, 'edit'])->name('admin.scholarships.edit');
+    Route::get('/scholarships/create', [ScholarshipController::class, 'create'])->name('admin.scholarships.create');
 
-    // 6. Update Scholarship (Save the changes)
-    Route::put('/scholarships/{id}', [AdminController::class, 'update'])->name('admin.scholarships.update');
+    Route::post('/scholarships', [ScholarshipController::class, 'store'])->name('admin.scholarships.store');
 
-    // 7. Delete Scholarship (Remove from DB)
-    Route::delete('/scholarships/{id}', [AdminController::class, 'destroy'])->name('admin.scholarships.destroy');
+    Route::get('/scholarships/{id}/edit', [ScholarshipController::class, 'edit'])->name('admin.scholarships.edit');
+
+    Route::put('/scholarships/{id}', [ScholarshipController::class, 'update'])->name('admin.scholarships.update');
+
+    Route::delete('/scholarships/{id}', [ScholarshipController::class, 'destroy'])->name('admin.scholarships.destroy');
+
+    // 3. NEW ROUTES FOR APPLICANTS
+    Route::get('/scholarships/{id}/applicants', [ScholarshipController::class, 'applicants'])
+        ->name('admin.scholarships.applicants');
+
+    Route::post('/scholarships/{scholarship_id}/applicant/{user_id}/update', [ScholarshipController::class, 'updateStatus'])
+        ->name('admin.scholarships.updateStatus');
 
 });
